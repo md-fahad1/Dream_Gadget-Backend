@@ -50,6 +50,38 @@ const placeOrder = async (req, res) => {
     res.status(500).json({ message: "Failed to place order", error: error.message });
   }
 };
+// 📌 Update Order Status (Admin)
+const updateOrderStatus = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const { orderStatus } = req.body;
+
+    const validStatuses = ["Processing", "Shipped", "Delivered", "Cancelled"];
+    if (!validStatuses.includes(orderStatus)) {
+      return res.status(400).json({ success: false, message: "Invalid order status" });
+    }
+
+    const updatedOrder = await orderModel.findByIdAndUpdate(
+      orderId,
+      { orderStatus },
+      { new: true }
+    );
+
+    if (!updatedOrder) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Order status updated successfully",
+      order: updatedOrder,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Failed to update order status", error: error.message });
+  }
+};
+
+
 
 // 📌 Admin - Get All Orders with User + Product Details
 const getAllOrders = async (req, res) => {
@@ -86,5 +118,6 @@ const getUserOrders = async (req, res) => {
 module.exports = {
   placeOrder,
   getAllOrders,
-  getUserOrders
+  getUserOrders,
+  updateOrderStatus,
 };

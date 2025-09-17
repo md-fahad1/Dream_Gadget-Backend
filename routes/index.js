@@ -25,7 +25,8 @@ const searchProduct = require("../controller/product/searchProduct");
 const filterProductController = require("../controller/product/filterProduct");
 const paymentController = require("../controller/order/paymentController");
 const { googleSignInController } = require("../controller/user/gogole");
-const { placeOrder, getAllOrders, getUserOrders } = require("../controller/order/orderController");
+const { placeOrder, getAllOrders, getUserOrders, updateOrderStatus } = require("../controller/order/orderController");
+const updateProfileController = require("../controller/user/profileUpdate");
 
 router.post("/signup", userSignUpController);
 router.post("/signin", userSignInController);
@@ -54,6 +55,9 @@ router.post("/google", googleSignInController);
 router.post("/order/place", placeOrder);
 router.get("/order/all", getAllOrders);
 router.get("/order/user/:userId", getUserOrders);
+router.put("/profile",authToken, updateProfileController);
+router.put("/order/update-status/:orderId", updateOrderStatus);
+
 
 
 module.exports = router;
